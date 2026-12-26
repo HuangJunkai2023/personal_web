@@ -1,0 +1,66 @@
+.actions { position: relative; }
+
+.trigger {
+  gap: 9px;
+  padding: 0 14px;
+  border: 1px solid #ffffff38;
+  border-radius: 8px;
+  background: #ffffff08;
+  color: #f1f2f3;
+  font-size: 14px;
+  font-weight: 520;
+  transition: border-color .2s, background .2s;
+}
+.trigger:hover, .trigger[aria-expanded="true"] {
+  background: #ffffff10;
+  border-color: #ffffff60;
+}
+.trigger svg { color: #bec0c5; transition: transform .2s; }
+.trigger[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--accent); }
+
+.list {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(290px, 89vw);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid #ffffff24;
+  background: #16181cf7;
+  box-shadow: 0 16px 44px #0008;
+  color: #f1f2f3;
+  font-size: 14px;
+  font-weight: 510;
+  animation: open .18s ease-out;
+}
+@keyframes open {
+  from { opacity: 0; transform: translateY(-5px); }
+}
+.list a {
+  justify-content: space-between;
+  padding: 12px;
+  gap: 8px;
+  border-radius: 7px;
+  outline-offset: -2px;
+}
+.list small {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  font-weight: 420;
+  margin-top: 3px;
+}
+.list svg { flex: none; color: var(--soft); }
+.list a:is(:hover, :focus-visible) { background: #ffffff0b; }
+.list a:is(:hover, :focus-visible) svg { color: var(--accent); }
+
+/* Let the links use the free space beside the logo on smaller laptops. */
+@media (min-width: 851px) and (max-width: 1080px) {
+  .links:global(.nav-links) { position: static; transform: none; }
+}
+@media (max-width: 420px) {
+  .actions:global(.nav-actions) { gap: 11px; }
+  .actions :global(.language) { gap: 5px; }
+  .actions :global(.language)::before { display: none; }
+  .trigger { gap: 5px; padding-inline: 9px; font-size: 13px; }
+}

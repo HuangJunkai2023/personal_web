@@ -18,22 +18,24 @@ export default function Home() {
   const { lang } = useLang();
   const { home } = t[lang];
   const zh = lang === "zh";
-  const featured = (zh ? projectsZh : projects).filter(p => p.featured);
+  const featured = (zh ? projectsZh : projects)
+    .filter(p => p.featured)
+    .sort((a, b) => (a.featured?.order ?? 0) - (b.featured?.order ?? 0));
   const interests = (zh ? hobbiesZh : hobbies).slice(0, 3);
 
   return (
     <main>
       <Hero />
-      <Highlights />
       <section className="wrap showcase" id="featured">
         <div className="section-head">
           <h2>{home.featuredTitle}</h2>
           <Link href="/projects">{home.viewAll} <Icon name="arrow" /></Link>
         </div>
-        <div className="projects-grid">
-          {featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+        <div className="projects-grid selections">
+          {featured.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} featured />)}
         </div>
       </section>
+      <Highlights />
       <section className="wrap showcase">
         <div className="section-head">
           <h2>{home.lifeTitle}</h2>

@@ -3,13 +3,12 @@ export const t = {
     nav: { home: "Home", about: "About", projects: "Projects", life: "Life", contact: "Contact" },
     hero: {
       badge: "Robotics & Embodied AI",
-      intro: "I study engineering at Southwest Jiaotong University. I build robot controllers and explore how robots can grasp objects using sight and touch.",
-      scroll: "Scroll to explore",
+      intro: "I’m an engineering student at Southwest Jiaotong University. I build control systems for RoboMaster and study how robots use vision and touch for precision assembly.",
       viewProjects: "View Projects",
     },
     home: {
-      featuredTitle: "Featured Projects",
-      viewAll: "View all projects",
+      featuredTitle: "Selected Projects",
+      viewAll: "View all",
       lifeTitle: "Beyond Engineering",
       seeMore: "See more",
       ctaTitle: "Let's Connect",
@@ -66,13 +65,12 @@ export const t = {
     nav: { home: "首页", about: "关于", projects: "项目", life: "生活", contact: "联系" },
     hero: {
       badge: "机器人与具身智能",
-      intro: "我是西南交通大学电子信息工程本科生，负责 RoboMaster 战队的嵌入式电控，也在研究如何让机械臂结合视觉和触觉完成精细装配。",
-      scroll: "向下探索",
+      intro: "我是西南交通大学电子信息工程本科生，负责 RoboMaster 战队的嵌入式电控，也在研究机械臂如何结合视觉与触觉完成精细装配。",
       viewProjects: "查看项目",
     },
     home: {
       featuredTitle: "精选项目",
-      viewAll: "查看全部项目",
+      viewAll: "全部项目",
       lifeTitle: "工程之外",
       seeMore: "查看更多",
       ctaTitle: "联系我",

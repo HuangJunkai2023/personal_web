@@ -17,7 +17,13 @@ export function ego2Skill(lang: Lang): Project {
     image: "/playback/ego2skill.webp",
     video: "/demos/ego2skill.mp4",
     videos: ["/demos/ego2skill-move.mp4", "/demos/ego2skill-miss.mp4", "/demos/ego2skill-block.mp4"],
-    featured: true,
+    featured: {
+      order: 1,
+      category: zh ? "灵巧操作 · 仿真" : "Dexterity · Simulation",
+      description: zh
+        ? "从第一视角示范中提取五指抓取动作。在同一组仿真测试中，稳定放置由 26/96 提升至 80/96。"
+        : "I adapted human grasps for a five-finger hand. Stable placements rose from 26 to 80 in 96 simulation trials.",
+    },
     spotlight: true,
     details: zh ? {
       background: "如果方块在机械手伸向它之前移动了几厘米，原来的抓取位置就会落空。这个项目研究机械手如何根据场景变化调整动作，以及什么时候应该停下来。",

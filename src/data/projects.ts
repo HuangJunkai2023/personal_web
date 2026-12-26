@@ -9,7 +9,13 @@ export interface Project {
   images?: string[];
   video?: string;
   videos?: string[];
-  featured?: boolean;
+  featured?: {
+    order: number;
+    category: string;
+    title?: string;
+    image?: string;
+    description?: string;
+  };
   spotlight?: boolean;
   period?: string;
   details: {
@@ -62,7 +68,12 @@ export const projects: Project[] = [
       "/projects/robomaster_infantry/1780125692766.jpg",
     ],
     video: "/projects/robomaster_infantry/Screenrecorder-2025-05-24-18-17-56-313.mp4",
-    featured: true,
+    featured: {
+      order: 3,
+      category: "Robot control · Competition",
+      title: "RoboMaster Infantry",
+      image: "/projects/robomaster_infantry/1780125491872.jpg",
+    },
     period: "2024.09 – 2025.06",
     details: {
       background:
@@ -93,7 +104,6 @@ export const projects: Project[] = [
     videos: [
       "/projects/robomaster_engineer/VID_20250428_200106.mp4",
     ],
-    featured: true,
     period: "2024.09 – 2025.06",
     details: {
       background:
@@ -127,7 +137,6 @@ export const projects: Project[] = [
       "/projects/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%20%E5%8D%8E%E8%A5%BF%E7%B2%BE%E5%88%9B%E5%8C%BB%E7%96%97%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%88%E5%95%86%E6%B1%A4%E7%A7%91%E6%8A%80-%E5%8D%8E%E8%A5%BF%E5%8C%BB%E9%99%A2%E8%81%94%E5%90%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89/VID_20260430_143533.mp4",
       "/projects/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%20%E5%8D%8E%E8%A5%BF%E7%B2%BE%E5%88%9B%E5%8C%BB%E7%96%97%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%88%E5%95%86%E6%B1%A4%E7%A7%91%E6%8A%80-%E5%8D%8E%E8%A5%BF%E5%8C%BB%E9%99%A2%E8%81%94%E5%90%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89/%E8%9E%BA%E6%AF%8D.mp4",
     ],
-    featured: true,
     period: "2026.02 – Present",
     details: {
       background:
@@ -156,7 +165,6 @@ export const projects: Project[] = [
       "/projects/%E7%94%B5%E8%B5%9B/1780125408303.jpg",
     ],
     video: "/projects/%E7%94%B5%E8%B5%9B/1775487820166_COMPRESSED.mp4",
-    featured: false,
     period: "2025.07 – 2025.08",
     details: {
       background:
@@ -179,7 +187,6 @@ export const projects: Project[] = [
     images: [
       "/projects/opensource/%E8%87%AA%E5%B7%B1%E8%AE%BE%E8%AE%A1%E5%BC%80%E6%BA%90%E7%9A%84%E9%81%A5%E6%8E%A7%E5%99%A8.jpg",
     ],
-    featured: false,
     details: {
       background:
         "Off-the-shelf RC controllers are either too expensive, too limited, or both. I wanted a transmitter I could fully customize — hardware, firmware, and form factor — and share with others.",
@@ -206,7 +213,12 @@ export const projects: Project[] = [
       "/projects/pi0%E5%A4%8D%E7%8E%B0/1780125408278.jpg",
     ],
     video: "/projects/pi0%E5%A4%8D%E7%8E%B0/Video_1763047404965.mp4",
-    featured: true,
+    featured: {
+      order: 2,
+      category: "Robot learning · Hardware",
+      title: "π₀ on a Real Robot",
+      image: "/playback/pi0-grasp.webp",
+    },
     period: "2025.07 – 2025.12",
     details: {
       background:
@@ -231,7 +243,6 @@ export const projects: Project[] = [
       "/projects/%E7%BD%91%E9%A1%B5/Snipaste_2026-06-08_21-00-13.png",
       "/projects/%E7%BD%91%E9%A1%B5/Snipaste_2026-06-08_21-00-21.png",
     ],
-    featured: false,
     period: "2026.05",
     details: {
       background:
@@ -272,7 +283,6 @@ export const projects: Project[] = [
     videos: [
       "/projects/diy/VID_20260426_185456.mp4",
     ],
-    featured: false,
     details: {
       background:
         "Not every project needs to be a competition entry or research paper. Some of the best learning happens when you're building something just because you want to — a custom gadget, a 3D-printed fixture, a PCB for a specific problem.",
