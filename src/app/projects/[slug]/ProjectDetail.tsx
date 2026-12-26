@@ -8,7 +8,7 @@ import { useLang } from "@/context/LangContext";
 import { t } from "@/data/translations";
 import { projects } from "@/data/projects";
 import { projectsZh } from "@/data/projects.zh";
-import { assetPath } from "@/lib/assetPath";
+import ProjectVideos from "@/components/ProjectVideos";
 
 export default function ProjectDetail({ slug }: { slug: string }) {
   const { lang } = useLang();
@@ -42,11 +42,13 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           <span key={tag} className="px-3 py-1.5 text-sm rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">{tag}</span>
         ))}
       </div>
-      <div className="mt-10 aspect-video relative rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-        {project.image
-          ? <Image src={project.image} sizes="(max-width: 900px) 90vw, 848px" alt={project.title} fill className="object-cover" />
-          : <div className="absolute inset-0 flex items-center justify-center text-neutral-400">Project Image</div>}
-      </div>
+      {videos.length ? (
+        <ProjectVideos sources={videos} />
+      ) : project.image && (
+        <div className="mt-10 aspect-video relative rounded-xl overflow-hidden bg-neutral-800">
+          <Image src={project.image} sizes="(max-width: 900px) 90vw, 848px" alt={project.title} fill className="object-cover" />
+        </div>
+      )}
       <div className="mt-16 space-y-12">
         {sections.map((s) => (
           <section key={s.title}>
@@ -59,16 +61,6 @@ export default function ProjectDetail({ slug }: { slug: string }) {
         <section className="mt-16">
           <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">{ui.gallery}</h2>
           <Gallery images={project.images} title={project.title} />
-        </section>
-      )}
-      {videos.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">{ui.video}</h2>
-          <div className="space-y-6">
-            {videos.map((src, i) => (
-              <video key={i} src={assetPath(src)} controls preload="none" className="w-full rounded-2xl bg-black" playsInline />
-            ))}
-          </div>
         </section>
       )}
       <div className="mt-16">

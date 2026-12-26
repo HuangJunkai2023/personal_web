@@ -7,7 +7,7 @@ export const projectsZh: Project[] = [
     slug: "robomaster-infantry",
     title: "RoboMaster 舵轮底盘步兵机器人",
     description:
-      "担任嵌入式电控负责人，主导舵轮底盘步兵机器人的全栈固件开发——自研编码器、陀螺仪闭环云台、全向底盘控制与功率管理。2025年RoboMaster超级对抗赛全国一等奖（西南站第一，全国第三）。",
+      "负责步兵机器人的嵌入式电控，开发舵轮底盘和稳定云台。自研中空编码器经磁场补偿后，角度误差小于 0.1°。",
     category: "竞赛",
     tags: ["STM32H7", "FreeRTOS", "CAN总线", "PID", "FOC", "C++"],
     image: "/projects/robomaster_infantry/1780125561523.jpg",
@@ -43,14 +43,14 @@ export const projectsZh: Project[] = [
       challenges:
         "无线调试对快速迭代至关重要。通过车载 Linux 上位机配合 Ozone + J-Link 局域网调试，实现无侵入式调参。编码器磁场补偿需要对周边电机磁场干扰进行精细标定。",
       takeaways:
-        "2025 RoboMaster 超级对抗赛全国一等奖（全国第三，西南站第一）。盟赛西南站季军（全国二等奖）。",
+        "获 2025 年 RoboMaster 超级对抗赛步兵组机器人竞技奖全国一等奖（全国第三、西南站第一），并获高校联盟赛 3V3 步兵竞技奖全国二等奖。",
     },
   },
   {
     slug: "robomaster-engineer",
-    title: "RoboMaster 7轴机械臂工程机器人",
+    title: "RoboMaster 七轴机械臂工程机器人",
     description:
-      "担任嵌入式电控负责人，主导麦轮底盘7轴机械臂工程机器人的全栈控制——从上位机 ROS2+MoveIt2 运动规划到 STM32 实时关节控制。",
+      "负责七轴机械臂的运动规划和实时控制，将 ROS 2 与 STM32 连接起来。使用 IKFast 将单次逆运动学求解耗时控制在 4 ms。",
     category: "竞赛",
     tags: ["STM32", "ROS2", "MoveIt2", "IKFast", "FreeRTOS", "USB CDC"],
     image: "/projects/robomaster_engineer/IMG_8522.jpg",
@@ -81,7 +81,7 @@ export const projectsZh: Project[] = [
     slug: "embodied-ai-housework-robot",
     title: "具身智能家务机器人",
     description:
-      "独立搭建移动操作机器人学习系统，以同构机械臂采集示教数据，完成 Diffusion Policy 真机部署；纯视觉螺母抓取放置成功率约 50%，正在研究视觉与触觉融合。",
+      "搭建移动操作机器人，在夹爪两侧各安装一组 3×3 压力传感器阵列，研究如何在装配过程中识别物体滑移。",
     category: "机器人与具身智能",
     tags: ["Diffusion Policy", "TeleOp", "FSR 触觉阵列", "Jetson", "RealSense", "Python"],
     image: "/projects/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%20%E5%8D%8E%E8%A5%BF%E7%B2%BE%E5%88%9B%E5%8C%BB%E7%96%97%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%88%E5%95%86%E6%B1%A4%E7%A7%91%E6%8A%80-%E5%8D%8E%E8%A5%BF%E5%8C%BB%E9%99%A2%E8%81%94%E5%90%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89/%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA.jpg",
@@ -164,9 +164,9 @@ export const projectsZh: Project[] = [
   },
   {
     slug: "pi0-vla-reproduction",
-    title: "π0 VLA 实机复现",
+    title: "π₀ 视觉语言动作模型实机复现",
     description:
-      "三个月内从零开始学习 VLA，从零搭建机械臂和夹爪，搭场景、采数据、微调、部署一气呵成。",
+      "采集 100 多条遥操作示教数据，用 LoRA 微调 π₀ 模型，并将策略部署到 Dobot CR5 机械臂。",
     category: "机器人与具身智能",
     tags: ["π0", "VLA", "LoRA", "LeRobot", "ROS", "Isaac Sim"],
     image: "/projects/pi0%E5%A4%8D%E7%8E%B0/1775658319626.jpg",

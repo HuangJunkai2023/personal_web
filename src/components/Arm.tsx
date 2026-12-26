@@ -8,9 +8,24 @@ export default function Arm() {
   const zh = lang === "zh";
 
   return (
-    <div className="arm">
+    <>
       <Image src="/arm.webp" width={1536} height={1024} alt="" preload />
       <svg aria-hidden="true" viewBox="0 0 1536 1024" className="draft" fill="none">
+        <defs>
+          <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+            <stop stopColor="#ff742b" stopOpacity="0" />
+            <stop offset="1" stopColor="#ff742b" stopOpacity=".28" />
+          </linearGradient>
+          <clipPath id="machinery">
+            <path d="M181 820 212 716 277 642 353 485 Q357 405 494 362 L993 119 Q1370 -94 1375 308 L1240 766 1280 870 1280 980 1317 1024H956L990 974 982 856 1150 370 1086 318 624 488 490 527 372 719 244 846 324 685Z" />
+          </clipPath>
+        </defs>
+        <g clipPath="url(#machinery)">
+          <g className="scan">
+            <rect width="1536" height="100" fill="url(#scan)" />
+            <path d="M0 100H1536" stroke="#ff823e" strokeWidth="3" />
+          </g>
+        </g>
         <g stroke="currentColor" strokeWidth="1.25">
           <circle cx="1248" cy="207" r="184" strokeDasharray="5 9" />
           <circle cx="560" cy="437" r="164" strokeDasharray="4 9" />
@@ -35,6 +50,6 @@ export default function Arm() {
         <span className="pin" />
         <span className="annotation-label">{zh ? "机器人抓取" : "Robot grasping"} <Icon name="diagonal" size={12} /></span>
       </Link>
-    </div>
+    </>
   );
 }

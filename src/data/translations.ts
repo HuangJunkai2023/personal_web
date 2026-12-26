@@ -3,20 +3,16 @@ export const t = {
     nav: { home: "Home", about: "About", projects: "Projects", life: "Life", contact: "Contact" },
     hero: {
       badge: "Robotics & Embodied AI",
-      intro: "I build embedded systems and teach robots to see, feel, and handle objects in the real world.",
+      intro: "I study engineering at Southwest Jiaotong University. I build robot controllers and explore how robots can grasp objects using sight and touch.",
       scroll: "Scroll to explore",
       viewProjects: "View Projects",
-      aboutMe: "About Me",
     },
     home: {
       featuredTitle: "Featured Projects",
-      featuredSub: "A selection of engineering and research work I'm proud of.",
       viewAll: "View all projects",
       lifeTitle: "Beyond Engineering",
-      lifeSub: "Some of the things I enjoy when I'm not writing firmware.",
       seeMore: "See more",
       ctaTitle: "Let's Connect",
-      ctaDesc: "Whether it's about embedded systems, robotics research, or just a good karting track recommendation — I'd love to hear from you.",
       ctaBtn: "Get in Touch",
     },
     about: {
@@ -70,20 +66,16 @@ export const t = {
     nav: { home: "首页", about: "关于", projects: "项目", life: "生活", contact: "联系" },
     hero: {
       badge: "机器人与具身智能",
-      intro: "我做嵌入式开发，也研究如何让机器人用视觉和触觉感知物体，完成抓取和装配。",
+      intro: "我是西南交通大学电子信息工程本科生，负责 RoboMaster 战队的嵌入式电控，也在研究如何让机械臂结合视觉和触觉完成精细装配。",
       scroll: "向下探索",
       viewProjects: "查看项目",
-      aboutMe: "关于我",
     },
     home: {
       featuredTitle: "精选项目",
-      featuredSub: "一些我引以为豪的工程与研究工作。",
       viewAll: "查看全部项目",
       lifeTitle: "工程之外",
-      lifeSub: "不写固件的时候，我在做这些事。",
       seeMore: "查看更多",
       ctaTitle: "联系我",
-      ctaDesc: "无论是嵌入式系统、机器人研究、项目合作，还是推荐一条好的卡丁车赛道——都欢迎联系。",
       ctaBtn: "发起联系",
     },
     about: {

@@ -30,9 +30,9 @@ export const categories = [
 export const projects: Project[] = [
   {
     slug: "robomaster-infantry",
-    title: "RoboMaster Swerve Drive Infantry Robot",
+    title: "RoboMaster Swerve-Drive Infantry",
     description:
-      "Led embedded development for a swerve-drive infantry robot — custom encoder design, gimbal stabilization, omnidirectional chassis control, and power management. Won 1st place at the Southwest Regional and 3rd nationally at RoboMaster 2025.",
+      "I led embedded development for our infantry robot. My custom encoder measured angles with less than 0.1° of error.",
     category: "Competitions",
     tags: ["STM32H7", "FreeRTOS", "CAN Bus", "PID", "FOC", "C++"],
     image: "/projects/robomaster_infantry/1780125561523.jpg",
@@ -68,14 +68,14 @@ export const projects: Project[] = [
       challenges:
         "Wireless debugging was critical for fast iteration on the field. Integrated Ozone + J-Link over LAN via an onboard Linux SBC, enabling non-intrusive parameter tuning without touching the robot. Encoder field compensation required careful characterization of magnetic interference from nearby motors.",
       takeaways:
-        "2025 RoboMaster Super Combat — National 1st Prize (3rd nationally, 1st in Southwest). Alliance Match Southwest — 3rd place (National 2nd Prize).",
+        "Our infantry robot won a National First Prize in the 2025 RoboMaster Super Combat infantry category, placing third nationally and first in the Southwest. We also earned a National Second Prize for infantry in the 3v3 Alliance Match.",
     },
   },
   {
     slug: "robomaster-engineer",
-    title: "RoboMaster 7-DoF Arm Engineer Robot",
+    title: "RoboMaster Engineer · 7-Axis Arm",
     description:
-      "Embedded lead for a 7-axis robotic arm engineer robot with mecanum chassis. Built the full control stack from ROS2+MoveIt2 motion planning on the host PC down to real-time joint control on STM32.",
+      "I linked ROS 2 motion planning to real-time STM32 control. IKFast solved the arm’s inverse kinematics in 4 ms.",
     category: "Competitions",
     tags: ["STM32", "ROS2", "MoveIt2", "IKFast", "FreeRTOS", "USB CDC"],
     image: "/projects/robomaster_engineer/IMG_8522.jpg",
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     slug: "embodied-ai-housework-robot",
     title: "Embodied AI Housework Robot",
     description:
-      "Built a mobile robot learning system with arm-based teleoperation and real-robot Diffusion Policy deployment. Achieved ~50% success on vision-only nut pick-and-place; now studying visual–tactile feedback.",
+      "I built a mobile robot and fitted both gripper fingers with 3×3 pressure sensor arrays to study slipping during assembly.",
     category: "Robotics & Embodied AI",
     tags: ["Diffusion Policy", "TeleOp", "FSR Tactile Arrays", "Jetson", "RealSense", "Python"],
     image: "/projects/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA%20%E5%8D%8E%E8%A5%BF%E7%B2%BE%E5%88%9B%E5%8C%BB%E7%96%97%E7%A7%91%E6%8A%80%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8%EF%BC%88%E5%95%86%E6%B1%A4%E7%A7%91%E6%8A%80-%E5%8D%8E%E8%A5%BF%E5%8C%BB%E9%99%A2%E8%81%94%E5%90%88%E5%AE%9E%E9%AA%8C%E5%AE%A4%EF%BC%89/%E5%AE%B6%E5%8A%A1%E6%9C%BA%E5%99%A8%E4%BA%BA.jpg",
@@ -189,9 +189,9 @@ export const projects: Project[] = [
   },
   {
     slug: "pi0-vla-reproduction",
-    title: "π0 VLA Real-Robot Reproduction",
+    title: "π₀ on a Real Robot Arm",
     description:
-      "Reproduced the π0 vision-language-action model on a real robot arm from scratch in 3 months — built the arm, collected data, fine-tuned, and deployed end-to-end.",
+      "I collected over 100 demonstrations, fine-tuned π₀ with LoRA and deployed the policy on a Dobot CR5 arm.",
     category: "Robotics & Embodied AI",
     tags: ["π0", "VLA", "LoRA", "LeRobot", "ROS", "Isaac Sim"],
     image: "/projects/pi0%E5%A4%8D%E7%8E%B0/1775658319626.jpg",
