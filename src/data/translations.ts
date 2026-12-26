@@ -46,7 +46,7 @@ export const t = {
     },
     life: {
       title: "Life & Interests",
-      sub: "The things that keep me sane outside of engineering.",
+      sub: "A look at my time on the track, on the road and in the workshop.",
     },
     contact: {
       title: "Contact",
@@ -65,7 +65,7 @@ export const t = {
     nav: { home: "首页", about: "关于", projects: "项目", life: "生活", contact: "联系" },
     hero: {
       badge: "机器人与具身智能",
-      intro: "我是西南交通大学电子信息工程本科生，负责 RoboMaster 战队的嵌入式电控，也在研究机械臂如何结合视觉与触觉完成精细装配。",
+      intro: "西南交通大学电子信息工程本科生。\n我负责 RoboMaster 战队的嵌入式电控，\n研究机械臂如何结合视觉与触觉完成精细装配。",
       viewProjects: "查看项目",
     },
     home: {
@@ -108,7 +108,7 @@ export const t = {
     },
     life: {
       title: "生活与兴趣",
-      sub: "让我在工程之外保持清醒的那些事。",
+      sub: "赛道、骑行和工作台上的日常。",
     },
     contact: {
       title: "联系我",

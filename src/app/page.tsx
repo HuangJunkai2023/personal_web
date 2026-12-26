@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLang } from "@/context/LangContext";
+import imageLoader from "@/lib/imageLoader";
 import { t } from "@/data/translations";
 import { projects } from "@/data/projects";
 import { projectsZh } from "@/data/projects.zh";
@@ -44,7 +45,7 @@ export default function Home() {
         <div className="interests">
           {interests.map(hobby => (
             <Link key={hobby.id} href={`/life#${hobby.id}`}>
-              {hobby.images?.[0] && <Image src={hobby.images[0]} alt="" fill sizes="(max-width: 700px) 90vw, 30vw" />}
+              {hobby.images?.[0] && <Image unoptimized src={imageLoader({ src: hobby.images[0], width: 480 })} alt="" fill />}
               <span>{hobby.title}<Icon name="diagonal" size={20} /></span>
             </Link>
           ))}

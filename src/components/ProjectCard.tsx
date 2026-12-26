@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { useLang } from "@/context/LangContext";
 import { previews } from "@/data/demos";
 import type { Project } from "@/data/projects";
@@ -30,9 +29,8 @@ export default function ProjectCard({ project, index = 0, featured = false }: Pr
   }
 
   return (
-    <motion.article data-project={project.slug} className={spotlight ? "project-card spotlight" : "project-card"} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px 80px 0px" }}
-      transition={{ delay: (featured ? index : index % 2) * 0.07, duration: 0.4 }}
+    <article data-project={project.slug} className={spotlight ? "project-card spotlight" : "project-card"}
+      style={{ animationDelay: `${(featured ? index : index % 2) * 65}ms` }}
       onPointerEnter={event => {
         if (!clip || event.pointerType !== "mouse" ||
           !window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
@@ -58,6 +56,6 @@ export default function ProjectCard({ project, index = 0, featured = false }: Pr
         <p className="summary">{feature?.description ?? project.description}</p>
         {!featured && <ul>{project.tags.slice(0, 4).map(tag => <li key={tag}>{tag}</li>)}</ul>}
       </Link>
-    </motion.article>
+    </article>
   );
 }

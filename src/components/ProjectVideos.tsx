@@ -8,7 +8,7 @@ import Icon from "./Icon";
 // Frames and H.264 copies in public/playback use the original filename stem.
 type Recording = { en: string; zh: string; converted?: boolean };
 const recordings: Record<string, Recording> = {
-  ego2skill: { en: "Highlights", zh: "仿真集锦" },
+  ego2skill: { en: "Carton transfer", zh: "纸箱搬运" },
   "ego2skill-move": { en: "Moved object", zh: "目标移位" },
   "ego2skill-miss": { en: "Miss and retry", zh: "抓空重试" },
   "ego2skill-block": { en: "Blocked target", zh: "落点被占" },
@@ -42,9 +42,9 @@ export default function ProjectVideos({ sources }: { sources: string[] }) {
   const selected = videos[index];
   const label = (i: number) => videos[i].info?.[lang] ?? `${lang === "zh" ? "视频" : "Video"} ${i + 1}`;
   return (
-    <section className="mt-10" aria-label={lang === "zh" ? "项目视频" : "Project videos"}>
-      <video key={selected.src} src={selected.src} poster={selected.poster} controls preload="none"
-        aria-label={label(index)} playsInline className="w-full aspect-video rounded-xl bg-black" />
+    <section className={sources[0].endsWith("/ego2skill.mp4") ? "project-media simulation" : "project-media"} aria-label={lang === "zh" ? "项目视频" : "Project videos"}>
+      <video key={selected.src} src={selected.src} poster={selected.poster} controls preload="metadata"
+        aria-label={label(index)} playsInline className="w-full rounded-xl bg-black" />
       <div className="recordings">
         {videos.length > 1 ? videos.map((item, i) => (
           <button key={item.src} aria-pressed={index === i} onClick={() => setIndex(i)}>
@@ -55,8 +55,8 @@ export default function ProjectVideos({ sources }: { sources: string[] }) {
       </div>
       {selected.original.endsWith("/demos/ego2skill.mp4") && (
         <p className="text-sm text-neutral-400">{lang === "zh"
-          ? "仿真集锦含加速与轨迹重绘片段。另三段录像保留仿真时钟，并在关键事件处暂停标注。"
-          : "Highlights include accelerated footage and motion replay. The other three simulations run at simulation speed with brief pauses for annotations."}</p>
+          ? "RUABench 仿真 · 布局 06，C 组，决策时暂停计时。片段以原速展示纸箱搬运。"
+          : "RUABench simulation · Layout 06, group C. The clock paused during decisions. This excerpt shows the carton transfer at simulation speed."}</p>
       )}
     </section>
   );

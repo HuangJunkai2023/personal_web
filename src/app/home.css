@@ -60,7 +60,9 @@
   text-wrap: pretty;
   letter-spacing: -.01em;
 }
-.bio:lang(zh) { text-wrap: balance; }
+@media (min-width: 1150px), (min-width: 510px) and (max-width: 800px) {
+  .bio:lang(zh) { white-space: pre-line; }
+}
 .hero-actions { margin-top: clamp(26px, 2.4vw, 36px); display: flex; gap: 14px; }
 .button {
   display: inline-flex; justify-content: center; align-items: center; gap: 11px;
@@ -173,8 +175,7 @@
 .selections .project h3 svg { width: 19px; height: 19px; }
 .selections .category { margin: 20px 0 10px; font-size: 12px; letter-spacing: .055em; }
 .selections .summary { display: block; text-wrap: pretty; }
-.selections [data-project="ego2skill"] .cover img { object-position: center 56%; }
-.selections [data-project="ego2skill"] .cover video { object-fit: contain; background: black; }
+.selections [data-project="ego2skill"] .cover :is(img, video) { object-position: center 60%; }
 .interests a { position: relative; aspect-ratio: 1.68; overflow: hidden; border-radius: 12px; }
 .interests span { position: absolute; inset: 0; padding: 20px; display: flex; justify-content: space-between; align-items: end; font-size: 21px; font-weight: 550; letter-spacing: -.02em; background: linear-gradient(transparent 35%, #000d); }
 .interests svg { margin-bottom: 6px; }

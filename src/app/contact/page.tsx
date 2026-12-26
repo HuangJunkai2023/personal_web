@@ -1,57 +1,93 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useLang } from "@/context/LangContext";
-import { t } from "@/data/translations";
-import { siteConfig } from "@/data/site";
+import { useEffect, useRef, useState } from "react";
+import Icon from "@/components/Icon";
 import SectionTitle from "@/components/SectionTitle";
+import { useLang } from "@/context/LangContext";
+import { siteConfig } from "@/data/site";
+import { t } from "@/data/translations";
 import { assetPath } from "@/lib/assetPath";
+import styles from "./contact.module.css";
 
-const socials = [
-  { label: "Email", href: `mailto:${siteConfig.contact.email}`, value: siteConfig.contact.email },
-  { label: "GitHub", href: siteConfig.contact.github, value: "github.com/HuangJunkai2023" },
-];
+const { email, github } = siteConfig.contact;
 
 export default function ContactPage() {
   const { lang } = useLang();
+  const zh = lang === "zh";
   const ui = t[lang].contact;
+  const address = useRef<HTMLSpanElement>(null);
+  const [status, setStatus] = useState<"idle" | "copying" | "copied" | "error">("idle");
+  const copied = status === "copied";
+  const resumes = [
+    { file: "/resume-embedded.pdf", label: ui.resumeEmbedded, icon: "chip" },
+    { file: "/resume-robotics.pdf", label: ui.resumeRobotics, icon: "papers" },
+  ] as const;
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setStatus("idle"), 2500);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  async function copyEmail() {
+    if (status === "copying") return;
+    setStatus("copying");
+    try {
+      await navigator.clipboard.writeText(email);
+      setStatus("copied");
+    } catch {
+      // Leave just the address selected when clipboard access is unavailable.
+      if (!address.current) return;
+      window.getSelection()?.selectAllChildren(address.current);
+      setStatus("error");
+    }
+  }
 
   return (
-    <main className="max-w-4xl mx-auto px-6 py-24">
-      <SectionTitle title={ui.title} subtitle={ui.sub} />
-      <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-2xl mb-12">
-        {ui.desc}
-      </motion.p>
-      <div className="grid sm:grid-cols-2 gap-4">
-        {socials.map((s, i) => (
-          <motion.a key={s.label} href={s.href} target={s.label !== "Email" ? "_blank" : undefined} rel="noopener noreferrer" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="flex items-center gap-4 p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all group">
-            <div>
-              <div className="text-sm font-medium text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">{s.label}</div>
-              <div className="text-sm text-neutral-500">{s.value}</div>
-            </div>
-          </motion.a>
-        ))}
-      </div>
-      <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-16">
-        <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mb-2">{ui.resumeTitle}</h2>
-        <p className="text-sm text-neutral-500 mb-6">{ui.resumeDesc}</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <a href={assetPath("/resume-embedded.pdf")} download className="flex items-center justify-between p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all group">
-            <div>
-              <div className="text-sm font-medium text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">{ui.resumeEmbedded}</div>
-              <div className="text-sm text-neutral-500">{ui.resumeEmbeddedSub}</div>
-            </div>
-            <span className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors text-lg">&darr;</span>
-          </a>
-          <a href={assetPath("/resume-robotics.pdf")} download className="flex items-center justify-between p-5 rounded-2xl border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition-all group">
-            <div>
-              <div className="text-sm font-medium text-neutral-900 dark:text-white group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors">{ui.resumeRobotics}</div>
-              <div className="text-sm text-neutral-500">{ui.resumeRoboticsSub}</div>
-            </div>
-            <span className="text-neutral-400 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition-colors text-lg">&darr;</span>
+    <main className={`wrap ${styles.contact}`}>
+      <SectionTitle title={ui.title} subtitle={zh
+        ? "欢迎来信交流机器人研究、嵌入式开发或项目合作。"
+        : "Email me about robotics research, embedded systems or a project you’d like to build together."} />
+
+      <div className={styles.channels}>
+        <div>
+          <p className={styles.label}>{zh ? "电子邮箱" : "Email"}</p>
+          <a className={styles.email} href={`mailto:${email}`}>
+            <span ref={address}>{email}</span> <Icon name="diagonal" size={23} />
           </a>
         </div>
-      </motion.section>
+        <div className={styles.actions}>
+          <button type="button" onClick={copyEmail} aria-live="polite" aria-atomic="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+              stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {copied ? <path d="m4 12 5 5L20 6" /> : <>
+                <rect x="9" y="9" width="12" height="12" rx="2" />
+                <path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2" />
+              </>}
+            </svg>
+            {copied ? (zh ? "已复制" : "Copied") : (zh ? "复制邮箱" : "Copy email")}
+          </button>
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={19} /> GitHub <Icon name="diagonal" size={14} />
+          </a>
+        </div>
+        {status === "error" && <p role="alert" className={styles.error}>
+          {zh ? "浏览器未能复制邮箱，请手动复制上方地址。" : "Couldn’t copy automatically. Please copy the address above."}
+        </p>}
+      </div>
+
+      <section className={styles.resumes}>
+        <h2>{ui.resumeTitle}</h2>
+        <div className={styles.files}>
+          {resumes.map(({ file, label, icon }) => (
+            <a key={file} href={assetPath(file)} download>
+              <Icon name={icon} size={25} />
+              <span>{label}<small>{zh ? "下载中文 PDF" : "Download PDF in Chinese"}</small></span>
+              <Icon name="down" size={19} />
+            </a>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

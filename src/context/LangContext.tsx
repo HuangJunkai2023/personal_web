@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
-import { MotionConfig } from "framer-motion";
 import type { Lang } from "@/data/translations";
 
 const LangContext = createContext<{ lang: Lang; toggle: () => void }>({
@@ -22,13 +21,23 @@ function toggle() {
   try {
     localStorage.setItem("language", language);
   } catch { /* Private browsing may disable storage. */ }
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("lang")) {
+    url.searchParams.set("lang", language);
+    window.history.replaceState(null, "", url);
+  }
   listeners.forEach(listener => listener());
 }
 
 if (typeof window !== "undefined") {
+  const requested = new URLSearchParams(window.location.search).get("lang");
+  let saved = null;
   try {
-    if (localStorage.getItem("language") === "zh") language = "zh";
-  } catch { /* The in-memory toggle still works. */ }
+    saved = localStorage.getItem("language");
+  } catch { /* Storage is optional. */ }
+  if (requested === "zh" || requested === "en") language = requested;
+  else if (saved === "zh" || saved === "en") language = saved;
+  else if (navigator.language.toLowerCase().startsWith("zh")) language = "zh";
 }
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
@@ -39,7 +48,7 @@ export function LangProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LangContext.Provider value={{ lang, toggle }}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      {children}
     </LangContext.Provider>
   );
 }

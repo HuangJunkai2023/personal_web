@@ -201,10 +201,9 @@ export const projectsZh: Project[] = [
   {
     slug: "personal-website",
     title: "个人作品集网站",
-    description:
-      "使用 Next.js 16、React 19、TypeScript 与 Tailwind CSS v4 从零设计并搭建的个人作品集网站。支持中英双语、暗色模式、framer-motion 页面动效，以及带有图片画廊和视频展示的项目详情页。",
+    description: "我用 Next.js 和 TypeScript 搭建了这个双语作品集。访客可以看实机录像、比较仿真结果，或下载不同方向的简历。",
     category: "Web 开发",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GitHub Pages"],
     image: "/projects/%E7%BD%91%E9%A1%B5/Snipaste_2026-06-08_20-59-00.png",
     images: [
       "/projects/%E7%BD%91%E9%A1%B5/Snipaste_2026-06-08_20-59-00.png",
@@ -215,11 +214,10 @@ export const projectsZh: Project[] = [
     details: {
       background:
         "我希望有一个地方能集中展示自己的项目、生活和背景——比静态简历更干净、更灵活。自己动手做也是一次机会，让我在嵌入式与机器人之外，亲身体验一下现代 React/Next.js 技术栈。",
-      work: "基于 Next.js 16（App Router）、React 19 和 TypeScript 构建。样式使用 Tailwind CSS v4，配合 framer-motion 实现页面切换动效。通过语言 Context 实现完整的中英双语支持——所有板块（项目、生活、关于、联系）都从带类型的数据源中分别渲染两种语言。实现了带图片画廊和视频播放的动态项目详情路由、项目页的分类筛选，以及响应式暗色模式布局。",
+      work: "将 9 个项目的数据整理成中英文两套静态页面内容，加入分类筛选、可按章节跳转的实机合集和键盘可操作的图片浏览器。使用 CSS 控制转场，并尊重系统的减少动态效果设置。",
       challenges:
         "在不重复类型定义的前提下保持中英数据结构一致——通过共用 Project 类型解决。处理 /public 目录下中文文件夹的 URL 编码路径，让 next/image 正确加载，需要一些细节处理。",
-      takeaways:
-        "完整地把一个小而真实的 Next.js 项目从零做到上线，是我日常固件工作之外的一次有益尝试。这个网站现在很容易扩展——新增一个项目只需要在两个数据文件中各加一条。",
+      takeaways: "网站由 GitHub Actions 构建并发布。构建时生成两种尺寸的预览图，播放前只加载海报或视频信息。图集里也保留了早期界面，方便比较排版变化。",
     },
   },
   {

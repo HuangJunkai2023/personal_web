@@ -1,95 +1,102 @@
 "use client";
 
-import { notFound } from "next/navigation";
-import EgoResults from "@/components/EgoResults";
-import Icon from "@/components/Icon";
-import { demoRepo, demoSite } from "@/data/ego2skill";
-import Gallery from "@/components/Gallery";
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
+import EgoResults from "@/components/EgoResults";
+import Gallery from "@/components/Gallery";
+import Icon from "@/components/Icon";
+import ProjectVideos from "@/components/ProjectVideos";
 import { useLang } from "@/context/LangContext";
-import { t } from "@/data/translations";
+import { demoRepo, demoSite } from "@/data/ego2skill";
 import { projects } from "@/data/projects";
 import { projectsZh } from "@/data/projects.zh";
-import ProjectVideos from "@/components/ProjectVideos";
+import { t } from "@/data/translations";
+import styles from "./detail.module.css";
 
 export default function ProjectDetail({ slug }: { slug: string }) {
   const { lang } = useLang();
-  const ui = t[lang].projects;
-  const allProjects = lang === "zh" ? projectsZh : projects;
-  const project = allProjects.find((p) => p.slug === slug) ?? projects.find((p) => p.slug === slug);
-  if (!project) notFound();
-
-  const ego = slug === "ego2skill";
   const zh = lang === "zh";
+  const ui = t[lang].projects;
+  const allProjects = zh ? projectsZh : projects;
+  const index = allProjects.findIndex(p => p.slug === slug);
+  const project = allProjects[index] ?? projects.find(p => p.slug === slug);
+  if (!project) notFound();
+  const next = allProjects[(index + 1) % allProjects.length];
+  const ego = slug === "ego2skill";
   const sections = [
     { title: ui.background, content: project.details.background },
     { title: ui.work, content: project.details.work },
     { title: ui.challenges, content: project.details.challenges },
     { title: ego ? (zh ? "RUABench 测试范围" : "RUABench scope") : ui.takeaways, content: project.details.takeaways },
   ];
-
   const videos = [...(project.video ? [project.video] : []), ...(project.videos ?? [])];
 
   return (
-    <main className="max-w-4xl mx-auto px-6 py-24">
-      <Link href="/projects" className="text-sm text-neutral-500 hover:text-neutral-900 dark:hover:text-white transition-colors">{ui.back}</Link>
-      <div className="mt-8">
-        <div className="flex items-center gap-3 flex-wrap">
-          <span className="text-xs font-medium font-mono text-[var(--accent)] uppercase tracking-wider">{project.category}</span>
-          {project.period && <span className="text-xs text-neutral-400">{project.period}</span>}
+    <main className={`wrap ${styles.detail}`}>
+      <Link href="/projects" className={styles.back}>{ui.back}</Link>
+      <div className={styles.lead}>
+        <div>
+          <div className={styles.meta}>
+            <span>{project.category}{ego && (zh ? " · 仿真" : " · Simulation")}</span>
+            {project.period && <span>{project.period}</span>}
+          </div>
+          <h1>{project.title}</h1>
+          <p>{project.description}</p>
+          <ul className={styles.tags}>
+            {project.tags.map(tag => <li key={tag}>{tag}</li>)}
+          </ul>
+          {ego && (
+            <div className={styles.actions}>
+              <a href={`${demoSite}?lang=${lang}&wall=3#demos`} target="_blank" rel="noopener noreferrer">
+                {zh ? "互动演示" : "Interactive demo"} <Icon name="diagonal" size={15} />
+              </a>
+              <a href={demoRepo} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" /> GitHub <Icon name="diagonal" size={14} />
+              </a>
+            </div>
+          )}
         </div>
-        <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-white">{project.title}</h1>
-        <p className="mt-4 text-lg text-neutral-600 dark:text-neutral-400 leading-relaxed">{project.description}</p>
+        {videos.length ? (
+          <ProjectVideos key={slug} sources={videos} />
+        ) : project.image && (
+          <div className={styles.cover}>
+            <Image src={project.image} sizes="(max-width: 900px) 90vw, 600px" alt={project.title} fill className="object-cover" />
+          </div>
+        )}
       </div>
-      <div className="mt-6 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <span key={tag} className="px-3 py-1.5 text-sm rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">{tag}</span>
-        ))}
-      </div>
-      {ego && (
-        <div className="flex flex-wrap gap-6 items-center mt-7 text-sm font-medium">
-          <a href={`${demoSite}?lang=${lang}`} target="_blank" rel="noopener noreferrer"
-            className="inline-flex gap-3 items-center bg-[var(--accent)] rounded-lg text-black px-5 py-3 hover:brightness-110">
-            {zh ? "互动演示" : "Interactive demo"} <Icon name="diagonal" size={15} />
-          </a>
-          <a href={demoRepo} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center hover:text-[var(--accent)]">
-            <Icon name="github" /> GitHub <Icon name="diagonal" size={14} />
-          </a>
-        </div>
-      )}
-      {videos.length ? (
-        <ProjectVideos sources={videos} />
-      ) : project.image && (
-        <div className="mt-10 aspect-video relative rounded-xl overflow-hidden bg-neutral-800">
-          <Image src={project.image} sizes="(max-width: 900px) 90vw, 848px" alt={project.title} fill className="object-cover" />
-        </div>
-      )}
       {ego && <EgoResults />}
-      <div className="mt-16 space-y-12">
-        {sections.map((s) => (
+      <div className={styles.story}>
+        {sections.map((s, i) => (
           <section key={s.title}>
-            <h2 className="text-2xl tracking-tight font-semibold text-white mb-3">{s.title}</h2>
-            <p className="text-neutral-400 leading-[1.8]">{s.content}</p>
+            <h2>{s.title}</h2>
+            <div>
+              <p>{s.content}</p>
+              {ego && i === sections.length - 1 && (
+                <div className={styles.sources}>
+                  <a href={`${demoSite}?lang=${lang}#benchmark`} target="_blank" rel="noopener noreferrer">{zh ? "首轮 90 次试验" : "Initial 90 trials"} ↗</a>
+                  <a href={`${demoSite}?lang=${lang}&run=recover#complete`} target="_blank" rel="noopener noreferrer">{zh ? "双包裹回放" : "Two-parcel replay"} ↗</a>
+                  <a href={`${demoSite}credits.html?lang=${lang}`} target="_blank" rel="noopener noreferrer">{zh ? "场景与机器人署名" : "Scene and robot credits"} ↗</a>
+                  <a href={`${demoRepo}#credits`} target="_blank" rel="noopener noreferrer">{zh ? "数据与素材来源" : "Data and assets"} ↗</a>
+                </div>
+              )}
+            </div>
           </section>
         ))}
       </div>
-      {ego && (
-        <div className="mt-7 flex flex-wrap gap-5 text-sm text-[var(--accent)]">
-          <a href={`${demoSite}?lang=${lang}#benchmark`} target="_blank" rel="noopener noreferrer">{zh ? "90 次试验记录" : "All 90 trials"} ↗</a>
-          <a href={`${demoSite}?lang=${lang}#parcel`} target="_blank" rel="noopener noreferrer">{zh ? "双视角回放" : "Two-camera replay"} ↗</a>
-          <a href={`${demoRepo}#credits`} target="_blank" rel="noopener noreferrer">{zh ? "素材来源与署名" : "Sources and credits"} ↗</a>
-        </div>
-      )}
       {project.images && project.images.length > 1 && (
-        <section className="mt-16">
-          <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">{ui.gallery}</h2>
+        <section className={styles.gallery}>
+          <h2>{ui.gallery} <span>{String(project.images.length).padStart(2, "0")}</span></h2>
           <Gallery images={project.images} title={project.title} />
         </section>
       )}
-      <div className="mt-16">
-        <Link href="/projects" className="px-6 py-3 rounded-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 text-sm font-medium hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">{ui.allProjects}</Link>
-      </div>
+      <nav className={styles.more} aria-label={zh ? "浏览项目" : "Browse projects"}>
+        <Link href="/projects" className={styles.back}>{ui.allProjects}</Link>
+        <Link href={`/projects/${next.slug}`} className={styles.next}>
+          <span>{zh ? "下一个项目" : "Next project"}</span>
+          <strong>{next.title} <Icon name="arrow" size={23} /></strong>
+        </Link>
+      </nav>
     </main>
   );
 }

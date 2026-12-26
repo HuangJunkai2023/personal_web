@@ -30,8 +30,8 @@ export const previews: Chapter[] = [
   ...chapters,
   {
     slug: "ego2skill",
-    en: { name: "Ego2Skill · Simulation", caption: "Simulation highlights include accelerated footage and a motion replay." },
-    zh: { name: "Ego2Skill · 仿真演示", caption: "仿真集锦包含加速片段和根据运动轨迹重绘的分拣画面。" },
+    en: { name: "Ego2Skill · Simulation", caption: "The hand lifts a carton onto the dry mat in a simulated living room. RUABench layout 06, shown at simulation speed." },
+    zh: { name: "Ego2Skill · 仿真演示", caption: "五指灵巧手将纸箱搬到干燥的垫子上。RUABench 客厅布局 06，按仿真原速播放。" },
   },
 ];
 

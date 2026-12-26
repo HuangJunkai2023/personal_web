@@ -109,6 +109,8 @@ main a.rounded-2xl:hover, main a.rounded-md:hover { border-color: var(--accent);
   .filters button { font-size: 13px; padding: 9px 11px; }
   .site-footer .wrap { gap: 16px; font-size: 12px; flex-wrap: wrap; }
 }
+.project-card, .hobby-card { animation: card-enter .45s cubic-bezier(.22,.68,.25,1) backwards; }
+@keyframes card-enter { from { opacity: .35; transform: translateY(12px); } }
 .route-enter { animation: route-in .35s ease-out; }
 @keyframes route-in { from { opacity: .15; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) {
@@ -142,7 +144,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 .spotlight .project h3 { font-size: clamp(32px, 3.3vw, 50px); align-items: center; }
 .spotlight .summary { display: block; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; }
 .spotlight .cover { background: black; aspect-ratio: 1.6; }
-.spotlight .cover > video { object-fit: contain; }
+.spotlight .cover :is(img, video) { object-position: center 60%; }
 @media (max-width: 840px) {
   .spotlight { grid-template-columns: minmax(0, 1fr); gap: 22px; }
 }
