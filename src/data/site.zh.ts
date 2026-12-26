@@ -30,9 +30,5 @@ export const siteConfigZh = {
   contact: {
     email: "442827947@qq.com",
     github: "https://github.com/HuangJunkai2023",
-    linkedin: "https://linkedin.com/in/yourusername",
-    bilibili: "https://space.bilibili.com/yourid",
-    xiaohongshu: "#",
-    instagram: "https://instagram.com/yourusername",
   },
 };

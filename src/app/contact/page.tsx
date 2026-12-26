@@ -10,9 +10,6 @@ import { assetPath } from "@/lib/assetPath";
 const socials = [
   { label: "Email", href: `mailto:${siteConfig.contact.email}`, value: siteConfig.contact.email },
   { label: "GitHub", href: siteConfig.contact.github, value: "github.com/HuangJunkai2023" },
-  { label: "LinkedIn", href: siteConfig.contact.linkedin, value: "linkedin.com/in/yourusername" },
-  { label: "Bilibili", href: siteConfig.contact.bilibili, value: "space.bilibili.com/yourid" },
-  { label: "Instagram", href: siteConfig.contact.instagram, value: "@yourusername" },
 ];
 
 export default function ContactPage() {

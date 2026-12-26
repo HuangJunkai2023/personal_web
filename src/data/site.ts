@@ -34,9 +34,5 @@ This site is where I share my projects, interests, and the occasional thought. I
   contact: {
     email: "442827947@qq.com",
     github: "https://github.com/HuangJunkai2023",
-    linkedin: "https://linkedin.com/in/yourusername",
-    bilibili: "https://space.bilibili.com/yourid",
-    xiaohongshu: "#",
-    instagram: "https://instagram.com/yourusername",
   },
 };

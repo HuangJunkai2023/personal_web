@@ -184,7 +184,7 @@ export default function AboutPage() {
   return (
     <main className="max-w-4xl mx-auto px-6 py-24">
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
-        <div className="flex flex-col sm:flex-row sm:items-center gap-8 mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-8 mb-12 profile">
           <div className="w-28 h-28 rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 flex-shrink-0">
             <Image src="/avatar.jpg" alt="Junkai Huang" width={112} height={112} className="w-full h-full object-cover" />
           </div>
@@ -256,7 +256,7 @@ export default function AboutPage() {
               <h4 className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-3">{group.category}</h4>
               <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <span key={item} className="px-3 py-1.5 text-sm rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">{item}</span>
+                  <span key={item} className="px-3 py-1.5 text-sm rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">{item}</span>
                 ))}
               </div>
             </div>

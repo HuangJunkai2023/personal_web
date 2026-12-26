@@ -6,11 +6,12 @@ import { motion } from "framer-motion";
 import type { Hobby } from "@/data/hobbies";
 
 export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: number }) {
-  const [active, setActive] = useState(0);
-  const imgs = hobby.images ?? [];
+  const [selected, setSelected] = useState<string>();
+  const imgs = [...new Set(hobby.images)];
+  const active = selected && imgs.includes(selected) ? selected : imgs[0];
 
   return (
-    <motion.div
+    <motion.div id={hobby.id}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -20,7 +21,7 @@ export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: 
       {/* Main image */}
       <div className="aspect-[4/3] relative bg-neutral-100 dark:bg-neutral-800">
         {imgs.length > 0 ? (
-          <Image src={imgs[active]} alt={hobby.title} fill className="object-cover transition-opacity duration-300" />
+          <Image sizes="(max-width: 767px) 90vw, 400px" src={active} alt={hobby.title} fill className="object-cover transition-opacity duration-300" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-neutral-400 text-sm">Photo</div>
         )}
@@ -32,12 +33,14 @@ export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: 
           {imgs.map((src, i) => (
             <button
               key={i}
-              onClick={() => setActive(i)}
+              aria-label={`${hobby.title} ${i + 1}`}
+              aria-pressed={src === active}
+              onClick={() => setSelected(src)}
               className={`relative flex-shrink-0 w-12 h-9 rounded overflow-hidden border-2 transition-colors ${
-                i === active ? "border-neutral-900 dark:border-white" : "border-transparent"
+                src === active ? "border-neutral-900 dark:border-[var(--accent)]" : "border-transparent"
               }`}
             >
-              <Image src={src} alt="" fill className="object-cover" />
+              <Image sizes="48px" src={src} alt="" fill className="object-cover" />
             </button>
           ))}
         </div>

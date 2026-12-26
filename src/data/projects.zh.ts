@@ -10,7 +10,7 @@ export const projectsZh: Project[] = [
       "担任嵌入式电控负责人，主导舵轮底盘步兵机器人的全栈固件开发——自研编码器、陀螺仪闭环云台、全向底盘控制与功率管理。2025年RoboMaster超级对抗赛全国一等奖（西南站第一，全国第三）。",
     category: "竞赛",
     tags: ["STM32H7", "FreeRTOS", "CAN总线", "PID", "FOC", "C++"],
-    image: "/projects/robomaster_infantry/IMG_8531.jpg",
+    image: "/projects/robomaster_infantry/1780125561523.jpg",
     images: [
       "/projects/robomaster_infantry/IMG_8531.jpg",
       "/projects/robomaster_infantry/IMG_20250312_135819.jpg",

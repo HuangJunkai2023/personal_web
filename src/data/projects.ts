@@ -35,7 +35,7 @@ export const projects: Project[] = [
       "Led embedded development for a swerve-drive infantry robot — custom encoder design, gimbal stabilization, omnidirectional chassis control, and power management. Won 1st place at the Southwest Regional and 3rd nationally at RoboMaster 2025.",
     category: "Competitions",
     tags: ["STM32H7", "FreeRTOS", "CAN Bus", "PID", "FOC", "C++"],
-    image: "/projects/robomaster_infantry/IMG_8531.jpg",
+    image: "/projects/robomaster_infantry/1780125561523.jpg",
     images: [
       "/projects/robomaster_infantry/IMG_20250312_135819.jpg",
       "/projects/robomaster_infantry/20250316-145007.jpg",

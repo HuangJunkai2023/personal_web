@@ -2,94 +2,64 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
 import { useLang } from "@/context/LangContext";
+import { siteConfig } from "@/data/site";
 import { t } from "@/data/translations";
+import Icon from "./Icon";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
   const { lang, toggle } = useLang();
   const n = t[lang].nav;
-
   const links = [
     { href: "/", label: n.home },
-    { href: "/about", label: n.about },
     { href: "/projects", label: n.projects },
+    { href: "/about", label: n.about },
     { href: "/life", label: n.life },
     { href: "/contact", label: n.contact },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
-          HJK<span className="text-neutral-400">.</span>
+    <header className="masthead" onKeyDown={(e) => {
+      if (open && e.key === "Escape") {
+        setOpen(false);
+        menu.current?.focus();
+      }
+    }} onBlur={e => {
+      if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+    }}>
+      <div className="wrap navigation">
+        <Link href="/" aria-label={siteConfig.name} onClick={() => setOpen(false)}>
+          <svg aria-hidden="true" width="56" height="30" viewBox="0 0 56 30" fill="currentColor">
+            <path d="M15 2h8l-5 18q-2 8-10 8H0l2-7h5q3 0 4-3zM27 2h8l-2.6 9.4H41L43.6 2h8l-7 26h-8l2.6-9.7h-8.6L28 28h-8z"/>
+            <path d="M49.5 21H56l-2 7h-6.5z" fill="var(--accent)"/>
+          </svg>
         </Link>
-
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-8">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`text-sm transition-colors ${
-                pathname === l.href
-                  ? "text-neutral-900 dark:text-white font-medium"
-                  : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
-              }`}
-            >
-              {l.label}
-            </Link>
-          ))}
-          <button
-            onClick={toggle}
-            className="text-sm px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors font-medium"
-          >
-            {lang === "en" ? "中文" : "EN"}
+        <div className="nav-actions">
+          <a href={siteConfig.contact.github} title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={21} />
+          </a>
+          <button onClick={toggle} className="language" lang={lang === "en" ? "zh" : "en"}>
+            <Icon name="globe" size={17} />{lang === "en" ? "中文" : "EN"}
+          </button>
+          <button ref={menu} className="menu-toggle" onClick={() => setOpen(!open)}
+            aria-expanded={open} aria-controls="navigation" aria-label={lang === "en" ? "Menu" : "菜单"}>
+            <Icon name={open ? "close" : "menu"} size={24} />
           </button>
         </div>
-
-        {/* Mobile */}
-        <div className="md:hidden flex items-center gap-3">
-          <button
-            onClick={toggle}
-            className="text-sm px-3 py-1 rounded-full border border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 font-medium"
-          >
-            {lang === "en" ? "中文" : "EN"}
-          </button>
-          <button onClick={() => setOpen(!open)} className="p-2 text-neutral-600 dark:text-neutral-400" aria-label="Toggle menu">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              {open ? <path d="M18 6L6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
-            </svg>
-          </button>
-        </div>
+        <nav className="nav-links" data-open={open} id="navigation">
+          {links.map(({ href, label }) => {
+            const active = pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+            return (
+              <Link key={href} href={href} onClick={() => setOpen(false)}
+                aria-current={active ? "page" : undefined}>{label}</Link>
+            );
+          })}
+        </nav>
       </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="md:hidden overflow-hidden bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800"
-          >
-            <div className="px-6 py-4 flex flex-col gap-4">
-              {links.map((l) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className={`text-sm ${pathname === l.href ? "text-neutral-900 dark:text-white font-medium" : "text-neutral-500"}`}
-                >
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+    </header>
   );
 }
