@@ -25,6 +25,16 @@ export const chapters = [
 
 export type Chapter = (typeof chapters)[number];
 
+// Simulation clips are independent of the physical robotics reel.
+export const previews: Chapter[] = [
+  ...chapters,
+  {
+    slug: "ego2skill",
+    en: { name: "Ego2Skill · Simulation", caption: "Simulation highlights include accelerated footage and a motion replay." },
+    zh: { name: "Ego2Skill · 仿真演示", caption: "仿真集锦包含加速片段和根据运动轨迹重绘的分拣画面。" },
+  },
+];
+
 export function timecode(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

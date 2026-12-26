@@ -8,6 +8,10 @@ import Icon from "./Icon";
 // Frames and H.264 copies in public/playback use the original filename stem.
 type Recording = { en: string; zh: string; converted?: boolean };
 const recordings: Record<string, Recording> = {
+  ego2skill: { en: "Highlights", zh: "仿真集锦" },
+  "ego2skill-move": { en: "Moved object", zh: "目标移位" },
+  "ego2skill-miss": { en: "Miss and retry", zh: "抓空重试" },
+  "ego2skill-block": { en: "Blocked target", zh: "落点被占" },
   "Screenrecorder-2025-05-24-18-17-56-313": { en: "Match footage", zh: "比赛录像", converted: true },
   VID_20250423_233416: { en: "Arm control", zh: "机械臂控制", converted: true },
   VID_20250428_200106: { en: "Ore handling", zh: "矿石搬运" },
@@ -49,6 +53,11 @@ export default function ProjectVideos({ sources }: { sources: string[] }) {
         )) : <span>{label(0)}</span>}
         <a href={selected.original} download>{lang === "zh" ? "下载原片" : "Download original"} <Icon name="down" size={15} /></a>
       </div>
+      {selected.original.endsWith("/demos/ego2skill.mp4") && (
+        <p className="text-sm text-neutral-400">{lang === "zh"
+          ? "仿真集锦含加速与轨迹重绘片段。另三段录像保留仿真时钟，并在关键事件处暂停标注。"
+          : "Highlights include accelerated footage and motion replay. The other three simulations run at simulation speed with brief pauses for annotations."}</p>
+      )}
     </section>
   );
 }

@@ -129,3 +129,20 @@ html:has(.viewer[open]) { overflow: hidden; }
 .recordings button:hover, .recordings a:hover { color: white; }
 .recordings a { margin-left: auto; gap: 6px; }
 .recordings svg { color: var(--accent); }
+.spotlight {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+  padding-bottom: clamp(30px, 4vw, 55px);
+  border-bottom: 1px solid var(--line);
+}
+.spotlight .category { margin-top: 0; }
+.spotlight .project h3 { font-size: clamp(32px, 3.3vw, 50px); align-items: center; }
+.spotlight .summary { display: block; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; }
+.spotlight .cover { background: black; aspect-ratio: 1.6; }
+.spotlight .cover > video { object-fit: contain; }
+@media (max-width: 840px) {
+  .spotlight { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+}

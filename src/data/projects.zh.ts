@@ -1,8 +1,10 @@
+import { ego2Skill } from "./ego2skill";
 import type { Project } from "./projects";
 
 export const categoriesZh = ["全部", "嵌入式系统", "竞赛", "机器人与具身智能", "硬件 / 电子", "Web 开发"] as const;
 
 export const projectsZh: Project[] = [
+  ego2Skill("zh"),
   {
     slug: "robomaster-infantry",
     title: "RoboMaster 舵轮底盘步兵机器人",

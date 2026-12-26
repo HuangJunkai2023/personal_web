@@ -1,3 +1,4 @@
+import { ego2Skill } from "./ego2skill";
 export interface Project {
   slug: string;
   title: string;
@@ -9,6 +10,7 @@ export interface Project {
   video?: string;
   videos?: string[];
   featured?: boolean;
+  spotlight?: boolean;
   period?: string;
   details: {
     background: string;
@@ -28,6 +30,7 @@ export const categories = [
 ] as const;
 
 export const projects: Project[] = [
+  ego2Skill("en"),
   {
     slug: "robomaster-infantry",
     title: "RoboMaster Swerve-Drive Infantry",

@@ -1,6 +1,9 @@
 "use client";
 
 import { notFound } from "next/navigation";
+import EgoResults from "@/components/EgoResults";
+import Icon from "@/components/Icon";
+import { demoRepo, demoSite } from "@/data/ego2skill";
 import Gallery from "@/components/Gallery";
 import Link from "next/link";
 import Image from "next/image";
@@ -17,11 +20,13 @@ export default function ProjectDetail({ slug }: { slug: string }) {
   const project = allProjects.find((p) => p.slug === slug) ?? projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
+  const ego = slug === "ego2skill";
+  const zh = lang === "zh";
   const sections = [
     { title: ui.background, content: project.details.background },
     { title: ui.work, content: project.details.work },
     { title: ui.challenges, content: project.details.challenges },
-    { title: ui.takeaways, content: project.details.takeaways },
+    { title: ego ? (zh ? "RUABench 测试范围" : "RUABench scope") : ui.takeaways, content: project.details.takeaways },
   ];
 
   const videos = [...(project.video ? [project.video] : []), ...(project.videos ?? [])];
@@ -42,6 +47,17 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           <span key={tag} className="px-3 py-1.5 text-sm rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">{tag}</span>
         ))}
       </div>
+      {ego && (
+        <div className="flex flex-wrap gap-6 items-center mt-7 text-sm font-medium">
+          <a href={`${demoSite}?lang=${lang}`} target="_blank" rel="noopener noreferrer"
+            className="inline-flex gap-3 items-center bg-[var(--accent)] rounded-lg text-black px-5 py-3 hover:brightness-110">
+            {zh ? "互动演示" : "Interactive demo"} <Icon name="diagonal" size={15} />
+          </a>
+          <a href={demoRepo} target="_blank" rel="noopener noreferrer" className="inline-flex gap-2 items-center hover:text-[var(--accent)]">
+            <Icon name="github" /> GitHub <Icon name="diagonal" size={14} />
+          </a>
+        </div>
+      )}
       {videos.length ? (
         <ProjectVideos sources={videos} />
       ) : project.image && (
@@ -49,6 +65,7 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           <Image src={project.image} sizes="(max-width: 900px) 90vw, 848px" alt={project.title} fill className="object-cover" />
         </div>
       )}
+      {ego && <EgoResults />}
       <div className="mt-16 space-y-12">
         {sections.map((s) => (
           <section key={s.title}>
@@ -57,6 +74,13 @@ export default function ProjectDetail({ slug }: { slug: string }) {
           </section>
         ))}
       </div>
+      {ego && (
+        <div className="mt-7 flex flex-wrap gap-5 text-sm text-[var(--accent)]">
+          <a href={`${demoSite}?lang=${lang}#benchmark`} target="_blank" rel="noopener noreferrer">{zh ? "90 次试验记录" : "All 90 trials"} ↗</a>
+          <a href={`${demoSite}?lang=${lang}#parcel`} target="_blank" rel="noopener noreferrer">{zh ? "双视角回放" : "Two-camera replay"} ↗</a>
+          <a href={`${demoRepo}#credits`} target="_blank" rel="noopener noreferrer">{zh ? "素材来源与署名" : "Sources and credits"} ↗</a>
+        </div>
+      )}
       {project.images && project.images.length > 1 && (
         <section className="mt-16">
           <h2 className="text-xl font-semibold text-neutral-900 dark:text-white mb-6">{ui.gallery}</h2>
