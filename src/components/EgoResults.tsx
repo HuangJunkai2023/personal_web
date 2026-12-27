@@ -20,7 +20,7 @@ export default function EgoResults() {
     },
   ];
   return (
-    <section className="mt-12 border-y border-white/15 py-10">
+    <section className="mt-12 border-y border-[var(--line)] py-10">
       <div className="flex flex-wrap gap-3 items-center justify-between">
         <h2 className="text-2xl tracking-tight font-semibold">{zh ? "仿真对照实验" : "Simulation results"}</h2>
         <a className="flex items-center gap-2 text-sm text-[var(--accent)] hover:underline"
@@ -34,16 +34,16 @@ export default function EgoResults() {
             <h3 className="text-lg font-medium">{study.title}</h3>
             {study.counts.map((count, i) => (
               <div className="mt-4" key={study.labels[i]}>
-                <p className="flex justify-between text-sm text-neutral-300">
+                <p className="flex justify-between text-sm text-[var(--strong)]">
                   {study.labels[i]} <span className="font-mono">{count} / {study.total}</span>
                 </p>
-                <div aria-hidden="true" className="h-1.5 mt-2 bg-neutral-800 rounded-full">
-                  <div className={`h-full rounded-full ${i ? "bg-[var(--accent)]" : "bg-neutral-400"}`}
+                <div aria-hidden="true" className="h-1.5 mt-2 bg-neutral-200 dark:bg-neutral-800 rounded-full">
+                  <div className={`h-full rounded-full ${i ? "bg-[var(--accent)]" : "bg-slate-500 dark:bg-neutral-400"}`}
                     style={{ width: `${count / study.total * 100}%` }} />
                 </div>
               </div>
             ))}
-            <p className="text-sm text-neutral-400 leading-relaxed mt-5">{study.note}</p>
+            <p className="text-sm text-[var(--soft)] leading-relaxed mt-5">{study.note}</p>
           </div>
         ))}
       </div>

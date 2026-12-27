@@ -54,7 +54,7 @@ export default function ProjectVideos({ sources }: { sources: string[] }) {
         <a href={selected.original} download>{lang === "zh" ? "下载原片" : "Download original"} <Icon name="down" size={15} /></a>
       </div>
       {selected.original.endsWith("/demos/ego2skill.mp4") && (
-        <p className="text-sm text-neutral-400">{lang === "zh"
+        <p className="text-sm text-[var(--soft)]">{lang === "zh"
           ? "RUABench 仿真 · 布局 06，C 组，决策时暂停计时。片段以原速展示纸箱搬运。"
           : "RUABench simulation · Layout 06, group C. The clock paused during decisions. This excerpt shows the carton transfer at simulation speed."}</p>
       )}

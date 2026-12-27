@@ -3,19 +3,19 @@
 .trigger {
   gap: 9px;
   padding: 0 14px;
-  border: 1px solid #ffffff38;
+  border: 1px solid var(--outline);
   border-radius: 8px;
-  background: #ffffff08;
-  color: #f1f2f3;
+  background: var(--wash);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 520;
   transition: border-color .2s, background .2s;
 }
 .trigger:hover, .trigger[aria-expanded="true"] {
-  background: #ffffff10;
-  border-color: #ffffff60;
+  background: var(--wash-hover);
+  border-color: var(--outline-hover);
 }
-.trigger svg { color: #bec0c5; transition: transform .2s; }
+.trigger svg { color: var(--copy); transition: transform .2s; }
 .trigger[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--accent); }
 
 .list {
@@ -25,10 +25,10 @@
   width: min(290px, 89vw);
   padding: 6px;
   border-radius: 12px;
-  border: 1px solid #ffffff24;
-  background: #16181cf7;
-  box-shadow: 0 16px 44px #0008;
-  color: #f1f2f3;
+  border: 1px solid var(--line);
+  background: var(--popup);
+  box-shadow: 0 16px 44px var(--shadow);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 510;
   animation: open .18s ease-out;
@@ -51,16 +51,25 @@
   margin-top: 3px;
 }
 .list svg { flex: none; color: var(--soft); }
-.list a:is(:hover, :focus-visible) { background: #ffffff0b; }
+.list a:is(:hover, :focus-visible) { background: var(--wash-hover); }
 .list a:is(:hover, :focus-visible) svg { color: var(--accent); }
 
 /* Let the links use the free space beside the logo on smaller laptops. */
-@media (min-width: 851px) and (max-width: 1080px) {
+@media (min-width: 851px) and (max-width: 1250px) {
   .links:global(.nav-links) { position: static; transform: none; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   .actions:global(.nav-actions) { gap: 11px; }
   .actions :global(.language) { gap: 5px; }
   .actions :global(.language)::before { display: none; }
   .trigger { gap: 5px; padding-inline: 9px; font-size: 13px; }
+}
+@media (max-width: 389px) {
+  .actions:global(.nav-actions) { gap: 9px; }
+  .actions :global(.language) svg { display: none; }
+  .actions :global(.language) { min-width: 28px; justify-content: center; }
+}
+@media (max-width: 359px) {
+  .trigger { padding-inline: 7px; }
+  .trigger svg { display: none; }
 }

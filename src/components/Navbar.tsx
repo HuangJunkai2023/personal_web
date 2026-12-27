@@ -8,6 +8,7 @@ import { siteConfig } from "@/data/site";
 import { t } from "@/data/translations";
 import { assetPath } from "@/lib/assetPath";
 import Icon from "./Icon";
+import ThemeToggle from "./ThemeToggle";
 import styles from "./ResumeMenu.module.css";
 
 export default function Navbar() {
@@ -55,13 +56,14 @@ export default function Navbar() {
         <Link href="/" aria-label={siteConfig.name} onClick={() => setOpen(null)}>
           <svg aria-hidden="true" width="56" height="30" viewBox="0 0 56 30" fill="currentColor">
             <path d="M15 2h8l-5 18q-2 8-10 8H0l2-7h5q3 0 4-3zM27 2h8l-2.6 9.4H41L43.6 2h8l-7 26h-8l2.6-9.7h-8.6L28 28h-8z"/>
-            <path d="M49.5 21H56l-2 7h-6.5z" fill="var(--accent)"/>
+            <path d="M49.5 21H56l-2 7h-6.5z" fill="var(--brand)"/>
           </svg>
         </Link>
         <div className={`nav-actions ${styles.actions}`}>
           <a href={siteConfig.contact.github} title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(null)}>
             <Icon name="github" size={21} />
           </a>
+          <ThemeToggle onToggle={() => setOpen(null)} />
           <button onClick={() => { setOpen(null); toggle(); }} className="language" lang={lang === "en" ? "zh" : "en"}>
             <Icon name="globe" size={17} />{lang === "en" ? "中文" : "EN"}
           </button>

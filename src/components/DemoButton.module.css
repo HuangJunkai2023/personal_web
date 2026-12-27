@@ -1,8 +1,8 @@
 .reel span {
   font: 12px var(--mono);
-  color: #bfc0c4;
+  color: var(--copy);
   padding-left: 11px;
-  border-left: 1px solid #ffffff40;
+  border-left: 1px solid var(--outline);
 }
 .reel svg, .clip svg { fill: currentColor; stroke: currentColor; }
 .clip {
@@ -24,20 +24,20 @@
   backdrop-filter: blur(10px);
   transition: background .25s, color .25s;
 }
-.clip:hover, .clip:focus-visible { background: var(--accent); color: #090a0c; }
+.clip:hover, .clip:focus-visible { background: var(--brand); color: #090a0c; }
 :global(html):has(.player[open]) { overflow: hidden; }
 .player {
   width: min(94vw, 1080px, 142dvh);
   max-height: 95dvh;
   margin: auto;
-  color: #f6f6f6;
+  color: var(--ink);
   background: transparent;
 }
 .player::backdrop { background: #030406ef; backdrop-filter: blur(10px); }
 .player[open] { animation: appear .26s ease-out; }
 @keyframes appear { from { opacity: 0; transform: translateY(10px); } }
 .content {
-  background: #101113;
+  background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
@@ -70,11 +70,11 @@
   transition: background .2s;
 }
 .chapters span { font: 12px var(--mono); padding-right: 6px; }
-.chapters button:hover, .chapters [aria-current] { color: white; background: #ffffff08; }
+.chapters button:hover, .chapters [aria-current] { color: var(--ink); background: var(--wash); }
 .chapters [aria-current] { border-top-color: var(--accent); }
 .chapters [aria-current] span { color: var(--accent); }
 .caption { padding-block: 20px; color: var(--soft); font-size: 14px; }
-.caption a { white-space: nowrap; color: white; display: flex; gap: 6px; align-items: center; }
+.caption a { white-space: nowrap; color: var(--ink); display: flex; gap: 6px; align-items: center; }
 .caption a:hover, .caption svg { color: var(--accent); }
 .player :focus-visible { outline-offset: -2px; }
 

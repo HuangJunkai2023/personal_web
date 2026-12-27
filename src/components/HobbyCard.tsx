@@ -19,7 +19,7 @@ export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: 
         {imgs.length > 0 ? (
           <Image sizes="(max-width: 767px) 90vw, 400px" src={active} alt={hobby.title} fill className="object-cover transition-opacity duration-300" />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-neutral-400 text-sm">Photo</div>
+          <div className="absolute inset-0 flex items-center justify-center text-[var(--soft)] text-sm">Photo</div>
         )}
       </div>
 
@@ -33,7 +33,7 @@ export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: 
               aria-pressed={src === active}
               onClick={() => setSelected(src)}
               className={`relative flex-shrink-0 w-12 h-9 rounded overflow-hidden border-2 transition-colors ${
-                src === active ? "border-neutral-900 dark:border-[var(--accent)]" : "border-transparent"
+                src === active ? "border-[var(--accent)]" : "border-transparent"
               }`}
             >
               <Image sizes="48px" src={src} alt="" fill className="object-cover" />
@@ -44,12 +44,12 @@ export default function HobbyCard({ hobby, index = 0 }: { hobby: Hobby; index?: 
 
       <div className="p-6">
         <h2 className="text-lg font-semibold text-neutral-900 dark:text-white">{hobby.title}</h2>
-        <p className="mt-1 text-sm italic text-neutral-400">{hobby.tagline}</p>
-        <p className="mt-3 text-sm text-neutral-400 leading-relaxed">{hobby.description}</p>
+        <p className="mt-1 text-sm italic text-[var(--soft)]">{hobby.tagline}</p>
+        <p className="mt-3 text-sm text-[var(--soft)] leading-relaxed">{hobby.description}</p>
         {hobby.links && hobby.links.length > 0 && (
           <div className="mt-4 flex flex-col gap-2">
             {hobby.links.map((l) => (
-              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white underline underline-offset-2 transition-colors">
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="text-sm text-neutral-600 dark:text-[var(--soft)] hover:text-neutral-900 dark:hover:text-white underline underline-offset-2 transition-colors">
                 {l.label} ↗
               </a>
             ))}

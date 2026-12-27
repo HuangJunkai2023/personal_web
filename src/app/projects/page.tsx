@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       <div className="projects-grid" key={activeIdx}>
         {filtered.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} />)}
       </div>
-      {filtered.length === 0 && <p className="text-center text-neutral-500 mt-20">{ui.empty}</p>}
+      {filtered.length === 0 && <p className="text-center text-[var(--soft)] mt-20">{ui.empty}</p>}
     </main>
   );
 }

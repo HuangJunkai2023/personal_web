@@ -41,21 +41,21 @@
   overflow-wrap: anywhere;
 }
 .lead h1:lang(zh) { letter-spacing: 0; line-height: 1.25; }
-.lead > div > p, .story p { color: #bec1c7; line-height: 1.78; text-wrap: pretty; }
+.lead > div > p, .story p { color: var(--copy); line-height: 1.78; text-wrap: pretty; }
 .lead > div > p { font-size: clamp(16px, 1.32vw, 19px); line-height: 1.65; }
 .tags { flex-wrap: wrap; gap: 7px; margin-top: 22px; }
 .tags li {
-  color: #c8ccd1;
+  color: var(--copy);
   font: 12px var(--mono);
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #ffffff03;
+  background: var(--wash);
 }
 .actions { margin-top: 28px; flex-wrap: wrap; gap: 8px 25px; }
 .actions a { min-height: 44px; font-size: 14px; gap: 9px; font-weight: 550; }
 .actions a:first-child {
-  background: var(--accent);
+  background: var(--brand);
   color: #120d09;
   padding: 0 18px;
   border-radius: 7px;
@@ -66,7 +66,7 @@
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  box-shadow: 0 0 0 1px var(--line), 0 12px 48px #0004;
+  box-shadow: 0 0 0 1px var(--line), 0 12px 48px var(--shadow);
 }
 .lead :global(.simulation) video { aspect-ratio: 4 / 3; }
 .lead :global(.recordings) { gap: 0 16px; font-size: 13px; }
